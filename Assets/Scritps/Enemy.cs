@@ -14,6 +14,8 @@ public class Enemy : MonoBehaviour
     float distanceToPlayer;
     Vector3 target;
     Vector3 nextPos;
+    Animator animator;
+    SpriteRenderer spriteRenderer;
     readonly Vector3[] directions =
     {
         Vector3.up,
@@ -24,6 +26,8 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         currentState = State.Idle;
 
     }
@@ -137,6 +141,8 @@ public class Enemy : MonoBehaviour
     {
         if (currentState == State.Chase)
         {
+            spriteRenderer.flipX = target.x > transform.position.x;
+            animator.SetTrigger("Move");
             nextPos = FindPath(target);
             TweenHelper.Move(transform, nextPos);
         }
