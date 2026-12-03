@@ -19,7 +19,7 @@ public class Enemy : MonoBehaviour
     SpriteRenderer spriteRenderer;
     TileData currentTile;
     bool checkedTile = false;
-    Sequence dieTween;
+    [SerializeField] private ParticleSystem smokeParticles;
     readonly Vector3[] directions =
     {
         Vector3.up,
@@ -157,6 +157,7 @@ public class Enemy : MonoBehaviour
         checkedTile = false;
         if (currentState == State.Chase)
         {
+            LivesCounter.instance.PlayRandomClip("PlayerMove");
             spriteRenderer.flipX = target.x > transform.position.x;
             animator.SetTrigger("Move");
             nextPos = FindPath(target);
@@ -172,6 +173,8 @@ public class Enemy : MonoBehaviour
 
     public void Die()
     {
+        Instantiate(smokeParticles, transform.position, Quaternion.identity);
+        LivesCounter.instance.PlayRandomClip("PlayerDie");
         TweenHelper.DieEffect(transform, spriteRenderer);
     }
 }

@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     SpriteRenderer spriteRenderer;
     bool paused = false;
     bool checkedTile = false;
+    bool dead = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,6 +29,8 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if(dead)
+            return;
         float alpha = Mathf.Lerp(0.5f, 1.0f, (Mathf.Sin(Time.time * 2.0f) + 1.0f) / 2.0f);
 
 
@@ -149,6 +152,7 @@ public class Player : MonoBehaviour
     {
         if (context.performed)
         {
+            checkedTile = false;
             LivesCounter.instance.PlayRandomClip("PlayerMove");
             GameManager.instance.ChangeGameState(GameManager.GameState.LevelTurn);
         }
@@ -186,6 +190,8 @@ public class Player : MonoBehaviour
 
     public void PlayerDie()
     {
+
+        dead = true;
         LivesCounter.instance.PlayRandomClip("PlayerDie");
         Sequence sq = TweenHelper.DieEffect(transform, spriteRenderer);
         sq.OnComplete(() =>

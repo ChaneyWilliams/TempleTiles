@@ -110,6 +110,7 @@ MonoBehaviour:
   currentState: 0
   fightDist: 2
   chaseDist: 5
+  smokeParticles: {fileID: 2071431553820315989, guid: 150b9bc2f188dcb488973c4c08231717, type: 3}
 --- !u!61 &5391237931986103065
 BoxCollider2D:
   m_ObjectHideFlags: 0
