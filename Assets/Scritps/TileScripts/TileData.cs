@@ -44,6 +44,11 @@ public class TileData : ScriptableObject
         {
             Player.instance.PlayerDie();
         }
+        if (go.CompareTag("Enemy"))
+        {
+            Enemy enemy = go.GetComponent<Enemy>();
+            enemy.Die();
+        }
     }
 
     public void GoalTile(GameObject go)

@@ -96,8 +96,8 @@ public class Enemy : MonoBehaviour
 
     void IdleState()
     {
-        if (distanceToPlayer < fightDist)
-            ChangeState(State.Fight);
+        //if (distanceToPlayer < fightDist)
+           // ChangeState(State.Fight);
         if (distanceToPlayer < chaseDist)
             ChangeState(State.Chase);
     }
@@ -106,8 +106,8 @@ public class Enemy : MonoBehaviour
     {
         if (distanceToPlayer > chaseDist)
             ChangeState(State.Idle);
-        if (distanceToPlayer < fightDist)
-            ChangeState(State.Fight);
+        //if (distanceToPlayer < fightDist)
+          //  ChangeState(State.Fight);
         target = Player.instance.transform.position;
     }
 
@@ -146,5 +146,16 @@ public class Enemy : MonoBehaviour
             nextPos = FindPath(target);
             TweenHelper.Move(transform, nextPos);
         }
+    }
+
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.CompareTag("Player"))
+            Player.instance.PlayerDie();
+    }
+
+    public void Die()
+    {
+        Destroy(gameObject);
     }
 }

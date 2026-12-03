@@ -175,3 +175,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 462c44051ddbf184bad26814ec5ae474, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  pickupParticles: {fileID: 797093777138944559, guid: edc612679a90b354598cc399e1c0618c, type: 3}
