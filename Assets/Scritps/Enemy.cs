@@ -19,6 +19,7 @@ public class Enemy : MonoBehaviour
     SpriteRenderer spriteRenderer;
     TileData currentTile;
     bool checkedTile = false;
+    bool dead = false;
     [SerializeField] private ParticleSystem smokeParticles;
     readonly Vector3[] directions =
     {
@@ -155,7 +156,7 @@ public class Enemy : MonoBehaviour
     public void Move()
     {
         checkedTile = false;
-        if (currentState == State.Chase)
+        if (currentState == State.Chase && !dead)
         {
             LivesCounter.instance.PlayRandomClip("PlayerMove");
             spriteRenderer.flipX = target.x > transform.position.x;
@@ -173,6 +174,7 @@ public class Enemy : MonoBehaviour
 
     public void Die()
     {
+        dead = true;
         Instantiate(smokeParticles, transform.position, Quaternion.identity);
         LivesCounter.instance.PlayRandomClip("PlayerDie");
         TweenHelper.DieEffect(transform, spriteRenderer);

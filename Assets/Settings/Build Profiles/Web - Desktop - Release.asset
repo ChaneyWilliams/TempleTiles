@@ -47,6 +47,9 @@ MonoBehaviour:
     m_path: Assets/Scenes/Levels/EnemyLevel.unity
     m_guid: 47e6d6bf8646f534481bcd05dcb03496
   - m_enabled: 1
+    m_path: Assets/Scenes/Levels/BlueGreenRed.unity
+    m_guid: 8027558e370e5ba4faa7b5cf3c80fdfa
+  - m_enabled: 1
     m_path: Assets/Scenes/Levels/WinScene.unity
     m_guid: afe19056c7f06914295f869559727e6f
   m_HasScriptingDefines: 0
