@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
     private Vector3 livesTensPlace = new Vector3(-4.5f, -6.5f, 0.0f);
 
     private int grassTTL = 2;
+    private float typingSpeed = 0.2f;
 
 
     private readonly List<Vector3Int> gameOfLifeDirections = new List<Vector3Int>
@@ -99,7 +100,7 @@ public class GameManager : MonoBehaviour
 
         //SyncEntireSpecialMaps();
         SetLivesCounterTiles();
-        SpellLevelTitle();
+        StartCoroutine(SpellLevelTitle());
     }
 
     public void ChangeGameState(GameState newGameState)
@@ -639,7 +640,7 @@ public class GameManager : MonoBehaviour
         nextLevelCalled = true;
         StartCoroutine(LevelTransition(pos, index));
     }
-    private void SpellLevelTitle()
+    private IEnumerator SpellLevelTitle()
     {
         Vector3Int startPosition = map.WorldToCell(topRowStart.position);
 
@@ -647,7 +648,7 @@ public class GameManager : MonoBehaviour
         {
             char character = char.ToUpper(levelTitle[i]);
 
-            // Skip spaces but leave an empty tile position
+            // Preserve empty spaces between words
             if (character == ' ')
                 continue;
 
@@ -662,7 +663,10 @@ public class GameManager : MonoBehaviour
             Vector3Int position = startPosition + new Vector3Int(i, 0, 0);
 
             map.SetTile(position, letterTiles[index]);
-        }
-    }
 
+            // Wait before spelling the next letter
+            yield return new WaitForSeconds(typingSpeed);
+        }
+
+    }
 }
