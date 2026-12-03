@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 using DG.Tweening;
 public class GameManager : MonoBehaviour
 {
+    private const int WaterSourceRange = 2;
+
     public string levelTitle = "";
     [Header("TurnSystem")]
     public static GameManager instance;
@@ -205,6 +207,7 @@ public class GameManager : MonoBehaviour
         // PHASE 1: Process environmental interactions first.
         Dictionary<Vector3Int, TileBase> environmentChanges =
             new Dictionary<Vector3Int, TileBase>();
+        HashSet<Vector3Int> sourceWaterTiles = new HashSet<Vector3Int>();
 
         foreach (Vector3Int pos in bounds.allPositionsWithin)
         {
@@ -228,6 +231,25 @@ public class GameManager : MonoBehaviour
                 }
             }
 
+            if (tile.tileState == TileData.TileState.WaterTile)
+            {
+                GameObject tileObject = map.GetInstantiatedObject(pos);
+                WaterTileTracker tracker = tileObject != null
+                    ? tileObject.GetComponent<WaterTileTracker>()
+                    : null;
+
+                if (tracker == null)
+                {
+                    Debug.LogError(
+                        $"Water tile at {pos} is missing its WaterTileTracker.",
+                        this);
+                }
+                else if (tracker.IsSourceTile)
+                {
+                    sourceWaterTiles.Add(pos);
+                }
+            }
+
             if (tile.tileState == TileData.TileState.FireTile ||
                 tile.tileState == TileData.TileState.GrassTile ||
                 tile.tileState == TileData.TileState.WaterTile)
@@ -241,7 +263,7 @@ public class GameManager : MonoBehaviour
         foreach (Vector3Int pos in specialTiles)
         {
             Dictionary<Vector3Int, TileBase> changes =
-                CheckAllNeighbors(pos);
+                CheckAllNeighbors(pos, sourceWaterTiles);
 
             foreach (KeyValuePair<Vector3Int, TileBase> change in changes)
             {
@@ -265,6 +287,27 @@ public class GameManager : MonoBehaviour
                 newTile.tileState == TileData.TileState.GrassTile)
             {
                 SetGrassTTL(change.Key, grassTTL);
+            }
+
+            if (newTile != null &&
+                newTile.tileState == TileData.TileState.WaterTile)
+            {
+                GameObject tileObject =
+                    map.GetInstantiatedObject(change.Key);
+                WaterTileTracker tracker = tileObject != null
+                    ? tileObject.GetComponent<WaterTileTracker>()
+                    : null;
+
+                if (tracker == null)
+                {
+                    Debug.LogError(
+                        $"New water tile at {change.Key} is missing its WaterTileTracker.",
+                        this);
+                }
+                else
+                {
+                    tracker.SetSourceTile(false);
+                }
             }
 
             if (newTile != null &&
@@ -372,7 +415,9 @@ public class GameManager : MonoBehaviour
 
 
 
-    Dictionary<Vector3Int, TileBase> CheckAllNeighbors(Vector3Int position)
+    Dictionary<Vector3Int, TileBase> CheckAllNeighbors(
+        Vector3Int position,
+        HashSet<Vector3Int> sourceWaterTiles)
     {
 
         Dictionary<Vector3Int, TileBase> changes = new Dictionary<Vector3Int, TileBase>();
@@ -403,8 +448,11 @@ public class GameManager : MonoBehaviour
                     SpawnParticles(waterParticles, nextPos);
                     break;
                 case (TileData.TileState.WaterTile, TileData.TileState.NormalTile):
-                    changes[nextPos] = allTiles[3];
-                    SpawnParticles(waterParticles, nextPos);
+                    if (IsWithinSourceWaterRange(nextPos, sourceWaterTiles))
+                    {
+                        changes[nextPos] = allTiles[3];
+                        SpawnParticles(waterParticles, nextPos);
+                    }
                     break;
 
             }
@@ -412,6 +460,22 @@ public class GameManager : MonoBehaviour
         }
 
         return changes;
+    }
+
+    private bool IsWithinSourceWaterRange(
+        Vector3Int position,
+        HashSet<Vector3Int> sourceWaterTiles)
+    {
+        foreach (Vector3Int sourcePosition in sourceWaterTiles)
+        {
+            int xDistance = Mathf.Abs(position.x - sourcePosition.x);
+            int yDistance = Mathf.Abs(position.y - sourcePosition.y);
+
+            if (Mathf.Max(xDistance, yDistance) <= WaterSourceRange)
+                return true;
+        }
+
+        return false;
     }
 
 
