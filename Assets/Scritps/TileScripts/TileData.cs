@@ -28,6 +28,11 @@ public class TileData : ScriptableObject
             Player.instance.PlayerDie();
 
         }
+        if (go.CompareTag("Enemy"))
+        {
+            Enemy enemy = go.GetComponent<Enemy>();
+            enemy.Die();
+        }
     }
 
     public void GrassTile(GameObject go)
@@ -35,6 +40,11 @@ public class TileData : ScriptableObject
         if (go.CompareTag("Player"))
         {
             Player.instance.PlayerDie();
+        }
+        if (go.CompareTag("Enemy"))
+        {
+            Enemy enemy = go.GetComponent<Enemy>();
+            enemy.Die();
         }
     }
 

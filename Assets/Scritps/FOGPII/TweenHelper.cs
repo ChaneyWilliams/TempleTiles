@@ -30,4 +30,18 @@ public static class TweenHelper
 
         return sq;
     }
+    public static Sequence DieEffect(Transform transform, SpriteRenderer sprite)
+    {
+        Sequence sq = DOTween.Sequence();
+
+        sq.Append(transform.DOLocalRotate(new Vector3(0.0f, 0.0f, 90.0f), 1.0f));
+        sq.Join(sprite.DOColor(new Color(1.0f, 0.5f, 0.5f), 1.0f));
+
+        sq.OnComplete(() =>
+        {
+            Object.Destroy(transform.gameObject);
+        });
+
+        return sq;
+    }
 }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
+using DG.Tweening;
 
 public class Player : MonoBehaviour
 {
@@ -186,8 +187,12 @@ public class Player : MonoBehaviour
     public void PlayerDie()
     {
         LivesCounter.instance.PlayRandomClip("PlayerDie");
-        GameManager.instance.ResetLevel();
-        LivesCounter.instance.SubLives();
+        Sequence sq = TweenHelper.DieEffect(transform, spriteRenderer);
+        sq.OnComplete(() =>
+        {
+            GameManager.instance.ResetLevel();
+            LivesCounter.instance.SubLives();
+        });
     }
 
     public void PlayButtonHover()

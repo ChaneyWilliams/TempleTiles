@@ -9,6 +9,7 @@ public class Pickup : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Instantiate(pickupParticles, transform.position, Quaternion.identity);
+            LivesCounter.instance.PlayRandomClip("PickupSound");
             LivesCounter.instance.AddLife();
             Destroy(gameObject);
         }

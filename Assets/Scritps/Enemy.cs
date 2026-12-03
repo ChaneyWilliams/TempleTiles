@@ -1,4 +1,5 @@
 using UnityEngine;
+using DG.Tweening;
 
 public class Enemy : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class Enemy : MonoBehaviour
     Vector3 nextPos;
     Animator animator;
     SpriteRenderer spriteRenderer;
+    TileData currentTile;
+    bool checkedTile = false;
+    Sequence dieTween;
     readonly Vector3[] directions =
     {
         Vector3.up,
@@ -36,6 +40,17 @@ public class Enemy : MonoBehaviour
     void Update()
     {
         distanceToPlayer = Vector3.Distance(Player.instance.transform.position, transform.position);
+        if (!checkedTile)
+        {
+            checkedTile = true;
+            currentTile = GameManager.instance.GetTileFromMap(transform.position);
+            if(currentTile == null)
+            {
+                Die();
+                return;
+            }
+            GameManager.instance.TileChoices(currentTile, gameObject);
+        }
         switch (currentState)
         {
             case State.Idle:
@@ -139,6 +154,7 @@ public class Enemy : MonoBehaviour
 
     public void Move()
     {
+        checkedTile = false;
         if (currentState == State.Chase)
         {
             spriteRenderer.flipX = target.x > transform.position.x;
@@ -156,6 +172,6 @@ public class Enemy : MonoBehaviour
 
     public void Die()
     {
-        Destroy(gameObject);
+        TweenHelper.DieEffect(transform, spriteRenderer);
     }
 }
