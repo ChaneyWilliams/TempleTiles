@@ -60,4 +60,8 @@ public class MainMenu : MonoBehaviour
     {
         LivesCounter.instance.PlayRandomClip("ClickButton");
     }
+
+    public void PlayLevel(int levelIndex){
+        GameManager.instance.LoadLevel(GameManager.instance.transform.position, levelIndex);
+    }
 }

@@ -110,13 +110,14 @@ public class LivesCounter : MonoBehaviour
     public void SaveProgress()
     {
         PlayerPrefs.SetInt(LivesKey, lives);
-        PlayerPrefs.SetInt(LevelKey, SceneManager.GetActiveScene().buildIndex);
+        PlayerPrefs.SetInt(LevelKey, currentLevelIndex);
         PlayerPrefs.Save();
     }
 
     public void SetCurrentLevelIndex(int newIndex)
     {
-        currentLevelIndex = newIndex;
+        if(newIndex > currentLevelIndex)
+            currentLevelIndex = newIndex;
         SaveProgress();
     }
 

@@ -69,6 +69,7 @@ public class TileData : ScriptableObject
 
             if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
             {
+                LivesCounter.instance.SetCurrentLevelIndex(nextSceneIndex);
                 GameManager.instance.LoadLevel(go.transform.position, nextSceneIndex);
             }
         }

@@ -35,6 +35,9 @@ MonoBehaviour:
     m_path: Assets/Scenes/Levels/LeftClickTutorial.unity
     m_guid: 9b3cf711a810b2a4ba18a512c931eec4
   - m_enabled: 1
+    m_path: Assets/Scenes/Levels/WaterTiles.unity
+    m_guid: 33cbc6f96bc79a04f8e31c3d8ed9414f
+  - m_enabled: 1
     m_path: Assets/Scenes/Levels/OnlyPlaceOnVoid.unity
     m_guid: 50dd5042f2f5d5f48b498dc072d17ec8
   - m_enabled: 1

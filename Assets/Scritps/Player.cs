@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
+using UnityEngine.SceneManagement;
 using DG.Tweening;
 
 public class Player : MonoBehaviour
@@ -164,7 +165,7 @@ public class Player : MonoBehaviour
             PlayButtonClick();
             paused = !paused;
             pauseMenu.SetActive(paused);
-            LivesCounter.instance.SaveProgress();
+            LivesCounter.instance.SetCurrentLevelIndex(SceneManager.GetActiveScene().buildIndex);
 
         }
     }
